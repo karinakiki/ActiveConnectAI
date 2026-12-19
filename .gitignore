@@ -4,7 +4,9 @@
 # Log file
 *.log
 */.idea
-**/.application.properties
+*/application.properties
+*/application-dev.properties
+
 .
 # BlueJ files
 *.ctxt
