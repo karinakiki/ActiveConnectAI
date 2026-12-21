@@ -11,8 +11,10 @@ import java.util.List;
 @NoArgsConstructor
 public class EmailDetails {
 
-    private List<String> recipient;
+    private String recipients;
+    private String recipient;
     private String msgBody;
+    private String html;
     private String subject;
-    private String attachment;
+    private List<String> attachments;
 }
