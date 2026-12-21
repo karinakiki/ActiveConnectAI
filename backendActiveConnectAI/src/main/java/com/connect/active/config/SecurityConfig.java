@@ -18,10 +18,10 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)          // otherwise POSTs get 403
                 .cors(Customizer.withDefaults())       // uses your CorsConfig
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/sendMail").permitAll()
+                        .requestMatchers("/public/**").permitAll()
                         .anyRequest().authenticated()
                 )
-                .httpBasic(Customizer.withDefaults());
+                .formLogin(form->form.loginPage("/login").defaultSuccessUrl("/home").permitAll());
         return http.build();
     }
 }
