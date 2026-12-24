@@ -1,5 +1,9 @@
 package com.connect.active.service.implementation;
 import com.connect.active.service.interface_.OllamaServiceInterface;
+import com.connect.active.utils.AiResponse;
+import com.connect.active.utils.SpringAiTools;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import org.hibernate.grammars.hql.HqlParser;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
@@ -7,44 +11,40 @@ import org.springframework.ai.session.compaction.TurnCountTrigger;
 import org.springframework.ai.session.compaction.WindowCompactionStrategy;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Service;
+import java.time.ZoneId;
+import static com.connect.active.utils.SystemPrompt.SYSTEM_PROMPT;
+
+
 @Service
-@Configuration
 public class OllamaServiceImpl implements OllamaServiceInterface {
-
+    private static final ZoneId ZONE= ZoneId.of("Europe/Bucharest");
     private final ChatClient chatClient;
-    public OllamaServiceImpl(ChatClient.Builder builder, SessionService sessionService ) {
-        this.chatClient = builder.defaultAdvisors(SessionAdvisors.builder(sessionService)
-                        .compaction
-                        (new TurnCountTrigger(20), WindowCompactionStrategy.builder()
-                        .lastTurns(10).build())
-                        .build())
+    private final SpringAiTools springAiTools;
+    public OllamaServiceImpl(ChatClient.Builder builder, SessionService sessionService, SpringAiTools springAiTools) {
+       this.chatClient = builder
+//        .defaultAdvisors(SessionAdvisors.builder(sessionService)
+//                        .compaction
+//                        (new TurnCountTrigger(20), WindowCompactionStrategy.builder()
+//                        .lastTurns(10).build())
+//                        .build())
                         .build();
+        this.springAiTools = springAiTools;
     }
-
+    private AiResponse callModel(String message, String conversationId) {
+        return chatClient.prompt()
+                .tools(springAiTools)
+//                .advisors(SessionAdvisors.session(conversationId))
+                .system(SYSTEM_PROMPT)
+                .user(message)
+                .call()
+                .entity(AiResponse.class);
+    }
     @Override
     public String createEventJsonType(String prompt) {
-        String conversationId = "0001";
-        String content = chatClient.prompt()
-                        .advisors(SessionAdvisors.session(conversationId))
-                        .system("""
-                You are the assistant of an events app.
-
-                returned_comment: your reply to the user's latest message, in your own words.
-                returned_value: the event details, only if the latest message creates or changes an event. Otherwise null.
-
-                Rules:
-                - Reply in the language of the latest message, even if earlier replies used another one.
-                - If the user asks for a specific language, use it.
-                - If the language is unclear and the city is in Romania, reply in Romanian.
-                - Never repeat an old event when the user is only asking a question.
-                - Use null for missing event details. Do not invent them.
-
-                Example:
-                User: de ce nu imi raspunzi in romana?
-                {"returned_comment": "Ai dreptate, îmi cer scuze! De acum îți răspund în română.", "returned_value": null}
-                """).user(prompt).call()
-                        .content();
-        return content;
+        String conversationId = "0002";
+        String result = callModel(prompt, conversationId).getComment();
+        assert result!=null;
+        return result;
     }
     @Override
     public String sendMessageFromPrompt(String prompt) {
@@ -59,5 +59,25 @@ public class OllamaServiceImpl implements OllamaServiceInterface {
     @Override
     public String sendChatMessagesPrompt(String prompt) {
         return "";
+    }
+
+    @Override
+    public String searchDataMessagePrompt(String prompt) {
+        switch (prompt)
+        {
+            case "date":
+                getTheDate();
+            case "wheater":
+                getTheWheater();
+        }
+        return "";
+    }
+
+    private void getTheWheater() {
+        
+    }
+
+    private void getTheDate() {
+        
     }
 }

@@ -6,16 +6,15 @@ import com.connect.active.utils.EmailEnum;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+import org.springframework.web.util.HtmlUtils;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 
-import static com.connect.active.utils.SecureRandomNumberGenerator.generateSecureRandom;
 @Service
 public class EmailServiceImpl implements EmailService {
     @Autowired
@@ -32,7 +31,6 @@ public class EmailServiceImpl implements EmailService {
     public String sendEmail(EmailEnum type) throws IOException {
         return "";
     }
-
     @Override
     public String sendMail(EmailEnum type, String to) throws IOException, NoSuchAlgorithmException {
         System.out.println(1);
@@ -57,6 +55,39 @@ public class EmailServiceImpl implements EmailService {
         }catch (Exception e) {
 
             return e.getMessage();
+        }
+        }
+    //this is sendMail composed by ai
+    @Override
+    public String sendMail(EmailEnum type, String to, String subject, String text) throws IOException, NoSuchAlgorithmException {
+        EmailTemplateService templateService = new EmailTemplateService(new ObjectMapper());
+        EmailDetails details = templateService.build(type,to);
+        String safeSubject = HtmlUtils.htmlEscape(subject, "UTF-8");
+        String safeText = HtmlUtils.htmlEscape(text, "UTF-8")
+                .replace("\r\n", "\n")
+                .replace("\n", "<br>");
+        String plain = details.getMsgBody()
+                .replace("{{subject}}", subject)
+                .replace("{{message}}", text);
+        String html = details.getHtml()
+                .replace("{{subject}}", safeSubject)
+                .replace("{{message}}", safeText);
+        try {
+
+            MimeMessage mailMessage = javaMailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(mailMessage, true, "UTF-8");
+
+            helper.setFrom(sender, "Active Connect");
+            helper.setTo(to);
+            helper.setSubject(subject);
+
+            helper.setText(text, html);
+
+            javaMailSender.send(mailMessage);
+            return "Mail sent";
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "Mail failed: " + e.getMessage();
         }
     }
 
