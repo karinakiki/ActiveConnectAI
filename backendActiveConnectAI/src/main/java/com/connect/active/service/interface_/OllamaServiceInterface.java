@@ -5,4 +5,5 @@ public interface OllamaServiceInterface {
     String sendMessageFromPrompt(String prompt);
     String editEventsFromPrompt(String prompt);
     String sendChatMessagesPrompt(String prompt);
+    String searchDataMessagePrompt(String prompt);
 }

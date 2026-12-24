@@ -36,7 +36,6 @@ public class EmailTemplateService {
         for (int i = 0; i < code.length(); i++) {
             vars.put("d" + (i + 1), String.valueOf(code.charAt(i)));
         }
-        System.out.println("COD: [" + code + "]  VARS: " + vars);
         return new EmailDetails(
                 t.from(),              // recipients
                 to,                    // recipient
