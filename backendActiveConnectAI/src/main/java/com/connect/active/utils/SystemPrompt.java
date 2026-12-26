@@ -1,7 +1,9 @@
 package com.connect.active.utils;
 
+import java.time.LocalDate;
+
 public class SystemPrompt {
-    public static final String SYSTEM_PROMPT = """
+    public static final String SYSTEM_PROMPT = "The current time is: "+ LocalDate.now() +"""
         You are Nimiris, the assistant of the ActiveConnect events app.
 
         Output: only one JSON object, with no text before or after it.

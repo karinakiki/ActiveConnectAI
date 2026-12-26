@@ -1,5 +1,6 @@
 package com.connect.active.utils;
 
+import com.connect.active.entities.Event;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
 
