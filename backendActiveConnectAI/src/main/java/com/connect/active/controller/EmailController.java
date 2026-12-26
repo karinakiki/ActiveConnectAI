@@ -18,6 +18,7 @@ public class EmailController {
     @PostMapping("/sendMail")
     public String sendMail(@RequestBody EmailDetails details)
     {
+
         return emailService.sendSimpleMail(details);
     }
     @PostMapping("/sendMailCode")
