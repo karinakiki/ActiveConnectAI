@@ -1,14 +1,17 @@
 package com.connect.active.dto;
 
 import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.Date;
 
-@AllArgsConstructor
-public class RegisterUserDTO {
-        private String name;
-        private String forename;
-        private String email;
-        private String password;
-        private Date bdate;
-}
+public record RegisterUserDTO(
+        String name,
+        String forename,
+        String email,
+        String password,
+        LocalDate bdate
+) {}

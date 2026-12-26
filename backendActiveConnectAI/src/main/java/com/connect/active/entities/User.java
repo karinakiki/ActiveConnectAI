@@ -1,5 +1,6 @@
 package com.connect.active.entities;
 
+import com.connect.active.dto.RegisterUserDTO;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,6 +9,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.time.LocalDate;
+import java.util.Date;
 
 @Entity(name = "users")
 @AllArgsConstructor
@@ -20,5 +24,8 @@ public class User {
     private int id;
     private String name;
     private String forename;
+    private String email;
+    private String password;
+    private LocalDate bdate;
 }
 

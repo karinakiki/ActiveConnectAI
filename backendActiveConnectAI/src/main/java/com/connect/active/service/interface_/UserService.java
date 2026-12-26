@@ -9,4 +9,5 @@ public interface UserService {
     boolean registerUser(RegisterUserDTO user);
     void logOutUser(String name);
     User getUserData(String name);
+    User addUser(RegisterUserDTO user);
 }

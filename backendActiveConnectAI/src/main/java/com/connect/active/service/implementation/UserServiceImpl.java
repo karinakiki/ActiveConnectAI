@@ -8,6 +8,7 @@ import com.connect.active.service.interface_.UserService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCrypt;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -17,6 +18,12 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     UserRepository userRepository;
+    private final BCryptPasswordEncoder cryptPasswordEncoder;
+
+    public UserServiceImpl(BCryptPasswordEncoder cryptPasswordEncoder) {
+        this.cryptPasswordEncoder = cryptPasswordEncoder;
+    }
+
     @Override
     public boolean loginUser(LoginUserDTO user) {
         BCrypt crypt = new BCrypt();
@@ -37,5 +44,19 @@ public class UserServiceImpl implements UserService {
     public User getUserData(String name)
     {
         return userRepository.findUserByName(name).orElseThrow(()->new EntityNotFoundException("User not found: " + name));
+    }
+
+    @Override
+    public User addUser(RegisterUserDTO dto) {
+
+        User user = new User();
+        user.setName(dto.name());
+        user.setForename(dto.forename());
+        user.setEmail(dto.email());
+        user.setPassword(cryptPasswordEncoder.encode(dto.password()));
+        user.setBdate(dto.bdate());
+        user.setPassword(cryptPasswordEncoder.encode(user.getPassword()));
+        userRepository.save(user);
+        return user;
     }
 }
