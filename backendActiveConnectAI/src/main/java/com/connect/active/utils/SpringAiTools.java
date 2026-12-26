@@ -4,6 +4,7 @@ import com.connect.active.entities.Event;
 import com.connect.active.entities.User;
 import com.connect.active.repo.UserRepository;
 import com.connect.active.service.implementation.EmailServiceImpl;
+import com.connect.active.service.interface_.EventService;
 import com.connect.active.service.interface_.UserService;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,8 @@ public class SpringAiTools {
     private final EmailServiceImpl emailService;
     @Autowired
     UserService userService;
+    @Autowired
+    EventService eventService;
 
     public SpringAiTools(EmailServiceImpl emailService) {
         this.emailService = emailService;
@@ -51,6 +54,7 @@ public class SpringAiTools {
         User user = new User(1, "Alexandra","Floroiu");
         System.out.println("User created successfully");
         Event event = new Event(eventName, description, user, date, location, nr_of_people);
+        eventService.saveEvent(event);
         System.out.println(event);
     }
     @Tool(description = "This tool is used t get the users info from the database,if the user is inexistent please send a correspoding message")

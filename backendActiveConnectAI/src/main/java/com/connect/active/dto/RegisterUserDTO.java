@@ -7,7 +7,7 @@ import java.util.Date;
 @AllArgsConstructor
 public class RegisterUserDTO {
         private String name;
-        private String forname;
+        private String forename;
         private String email;
         private String password;
         private Date bdate;
