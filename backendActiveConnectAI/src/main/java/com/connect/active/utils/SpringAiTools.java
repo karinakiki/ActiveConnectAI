@@ -13,8 +13,11 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 import static com.connect.active.utils.EmailEnum.AI_SENT;
 import static com.connect.active.utils.EmailEnum.VERIFY_CODE;
@@ -51,7 +54,7 @@ public class SpringAiTools {
     @Tool(description = "This tool is used to create events in the database and send invites to the users friednds in the message inbox")
     void createEvent(String eventName, String description, String date, String location, int nr_of_people)
     {
-        User user = new User(1, "Alexandra","Floroiu");
+        User user = new User(1, "Alexandra","Floroiu", "email@example", "password", LocalDate.now());
         System.out.println("User created successfully");
         Event event = new Event(eventName, description, user, date, location, nr_of_people);
         eventService.saveEvent(event);
