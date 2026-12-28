@@ -18,12 +18,6 @@ public class EmailController {
     @PostMapping("/sendMail")
     public String sendMail(@RequestBody EmailDetails details)
     {
-
         return emailService.sendSimpleMail(details);
-    }
-    @PostMapping("/sendMailCode")
-    public String sendEmailCode(@RequestBody SendCodeRequest request) throws IOException, NoSuchAlgorithmException {
-        System.out.println("request accepted");
-        return emailService.sendMail(VERIFY_CODE, request.to());
     }
 }

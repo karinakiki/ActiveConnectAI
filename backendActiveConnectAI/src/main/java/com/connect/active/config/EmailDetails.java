@@ -11,7 +11,6 @@ import java.util.List;
 @Setter
 public class EmailDetails {
 
-    private String recipients;
     private String recipient;
     private String msgBody;
     private String html;
