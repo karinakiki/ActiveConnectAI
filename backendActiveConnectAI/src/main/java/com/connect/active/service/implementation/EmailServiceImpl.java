@@ -3,6 +3,7 @@ package com.connect.active.service.implementation;
 import com.connect.active.config.EmailDetails;
 import com.connect.active.service.interface_.EmailService;
 import com.connect.active.utils.EmailEnum;
+import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -13,6 +14,7 @@ import org.springframework.web.util.HtmlUtils;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
 
 @Service
@@ -36,7 +38,7 @@ public class EmailServiceImpl implements EmailService {
         System.out.println(1);
         EmailTemplateService templateService = new EmailTemplateService(new ObjectMapper());
         System.out.println(2);
-        EmailDetails details = templateService.build(type,to);
+        EmailDetails details = templateService.build(type);
 
         try {
             MimeMessage mailMessage = javaMailSender.createMimeMessage();
@@ -57,11 +59,10 @@ public class EmailServiceImpl implements EmailService {
             return e.getMessage();
         }
         }
-    //this is sendMail composed by ai
     @Override
     public String sendMail(EmailEnum type, String to, String subject, String text) throws IOException, NoSuchAlgorithmException {
         EmailTemplateService templateService = new EmailTemplateService(new ObjectMapper());
-        EmailDetails details = templateService.build(type,to);
+        EmailDetails details = templateService.build(type);
         String safeSubject = HtmlUtils.htmlEscape(subject, "UTF-8");
         String safeText = HtmlUtils.htmlEscape(text, "UTF-8")
                 .replace("\r\n", "\n")
@@ -89,6 +90,16 @@ public class EmailServiceImpl implements EmailService {
             e.printStackTrace();
             return "Mail failed: " + e.getMessage();
         }
+    }
+
+    @Override
+    public void sendMailCode(EmailEnum emailEnum, String email, String code) throws MessagingException, UnsupportedEncodingException {
+        MimeMessage mailMessage = javaMailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(mailMessage, true, "UTF-8");
+        helper.setFrom(sender, "Active connect");
+        helper.setTo(email);
+        helper.setText(code);
+        javaMailSender.send(mailMessage);
     }
 
     @Override
