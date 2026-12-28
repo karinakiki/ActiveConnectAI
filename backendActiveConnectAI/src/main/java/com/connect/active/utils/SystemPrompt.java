@@ -21,6 +21,6 @@ public class SystemPrompt {
 
         Email: send one only if the latest message asks for it. If the recipient's
         address is missing, ask for it. Never invent an address. Say it was sent only
-        if the tool returned "Mail sent". Otherwise, say that it failed....
+        if the tool returned "Mail sent". Otherwise, say that it failed.
         """;
 }

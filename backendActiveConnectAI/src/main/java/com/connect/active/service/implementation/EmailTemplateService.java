@@ -2,6 +2,7 @@ package com.connect.active.service.implementation;
 
 import com.connect.active.config.EmailDetails;
 import com.connect.active.entities.EmailTemplate;
+import com.connect.active.service.interface_.EmailService;
 import com.connect.active.utils.EmailEnum;
 import com.connect.active.utils.SecureRandomNumberGenerator;
 import com.mysql.cj.x.protobuf.MysqlxDatatypes;
@@ -24,32 +25,9 @@ public class EmailTemplateService {
         templates = mapper.readValue(res.getInputStream(), new TypeReference<>() {
         });
     }
-    public EmailDetails build (EmailEnum type, String to) throws NoSuchAlgorithmException {
-        EmailTemplate t = templates.get(type.getTemplateKey());
-        if(t==null){
-            System.out.println(t);
-            throw new IllegalArgumentException("No template found");
-        }
-        String code = String.format("%06d", SecureRandomNumberGenerator.generateSecureRandom());
-        Map<String, String> vars = new HashMap<>();
-        vars.put("sentCode", code);
-        for (int i = 0; i < code.length(); i++) {
-            vars.put("d" + (i + 1), String.valueOf(code.charAt(i)));
-        }
-        return new EmailDetails(
-                t.from(),              // recipients
-                to,                    // recipient
-                fill(t.text(), vars),  // msgBody
-                fill(t.html(), vars),  // html
-                t.subject(),           // subject
-                t.attachments()        // attachments
-        );
-    }
-    private String fill(String text, Map<String ,String> vars)
-    {
-        for(var e: vars.entrySet())
-            text = text.replace("{{"+e.getKey()+"}}", e.getValue());
-        return text;
+
+    public EmailDetails build(EmailEnum type) throws IOException {
+       return null;
     }
 }
 
