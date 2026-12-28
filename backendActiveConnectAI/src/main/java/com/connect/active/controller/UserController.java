@@ -42,7 +42,7 @@ public class UserController {
 
     }
     @PostMapping("/send-verify-code")
-    private ResponseEntity<Boolean>sendVerificationCode(@RequestBody VerifyUserDto dto) throws NoSuchAlgorithmException, MessagingException, UnsupportedEncodingException {
+    private ResponseEntity<Boolean>sendVerificationCode(@RequestBody VerifyUserDto dto) throws NoSuchAlgorithmException, MessagingException, IOException {
         verificationService.sendCode(dto.email());
         return ResponseEntity.noContent().build();
     }

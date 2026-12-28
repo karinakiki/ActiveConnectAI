@@ -14,5 +14,5 @@ public interface EmailService {
     String sendMail(EmailEnum type, String to) throws IOException, NoSuchAlgorithmException;
     String sendMailWithAttachment(EmailDetails details);
     String sendMail(EmailEnum type, String to, String subject, String text) throws IOException, NoSuchAlgorithmException;
-    void sendMailCode(EmailEnum emailEnum, String email, String code) throws MessagingException, UnsupportedEncodingException;
+    void sendMailCode(EmailEnum emailEnum, String email, String code) throws MessagingException, IOException;
 }
