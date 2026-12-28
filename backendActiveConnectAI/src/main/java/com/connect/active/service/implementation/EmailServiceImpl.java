@@ -16,6 +16,8 @@ import tools.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 public class EmailServiceImpl implements EmailService {
@@ -23,7 +25,8 @@ public class EmailServiceImpl implements EmailService {
     private JavaMailSender javaMailSender;
     @Value("${spring.mail.username}")
     private String sender;
-
+    @Autowired
+    private EmailTemplateService templateService;
     @Override
     public String sendSimpleMail(EmailDetails details) {
         return "";
@@ -93,13 +96,27 @@ public class EmailServiceImpl implements EmailService {
     }
 
     @Override
-    public void sendMailCode(EmailEnum emailEnum, String email, String code) throws MessagingException, UnsupportedEncodingException {
-        MimeMessage mailMessage = javaMailSender.createMimeMessage();
-        MimeMessageHelper helper = new MimeMessageHelper(mailMessage, true, "UTF-8");
-        helper.setFrom(sender, "Active connect");
+    public void sendMailCode(EmailEnum type, String email, String code)
+            throws MessagingException, IOException {
+        EmailDetails details = templateService.build(type, codeValues(code));
+
+        MimeMessage message = javaMailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+        helper.setFrom(sender, "Active Connect");
         helper.setTo(email);
-        helper.setText(code);
-        javaMailSender.send(mailMessage);
+        helper.setSubject(details.getSubject());
+        helper.setText(details.getMsgBody(), details.getHtml());
+        javaMailSender.send(message);
+    }
+
+    private Map<String, String> codeValues(String code) {
+        Map<String, String> values = new HashMap<>();
+        values.put("sentCode", code);    // code_verification
+        values.put("resetCode", code);   // reset_password
+        for (int i = 0; i < code.length(); i++) {
+            values.put("d" + (i + 1), String.valueOf(code.charAt(i)));
+        }
+        return values;
     }
 
     @Override

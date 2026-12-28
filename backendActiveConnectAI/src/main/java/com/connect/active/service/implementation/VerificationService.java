@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
@@ -23,11 +24,8 @@ public class VerificationService {
     private final EmailService emailService;
 
 
-    public void sendCode(String email) throws NoSuchAlgorithmException, MessagingException, UnsupportedEncodingException {
+    public void sendCode(String email) throws NoSuchAlgorithmException, MessagingException, IOException {
         String code = String.format("%06d",SecureRandomNumberGenerator.generateSecureRandom());
-        VerificationCode entity = repo.findById(email).orElse(null);
-        assert entity != null;
-        repo.delete(entity);
         repo.save(new VerificationCode(email, encoder.encode(code), Instant.now().plus(10, ChronoUnit.MINUTES), 0));
         emailService.sendMailCode(EmailEnum.VERIFY_CODE, email, code);
     }

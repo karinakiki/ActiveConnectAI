@@ -8,6 +8,7 @@ import com.connect.active.utils.SecureRandomNumberGenerator;
 import com.mysql.cj.x.protobuf.MysqlxDatatypes;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
+import org.springframework.web.util.HtmlUtils;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
@@ -27,7 +28,24 @@ public class EmailTemplateService {
     }
 
     public EmailDetails build(EmailEnum type) throws IOException {
-       return null;
+        EmailTemplate template = templates.get(type.getTemplateKey());
+        if (template==null)
+            throw new IllegalArgumentException("No email template");
+        EmailDetails details = new EmailDetails();
+        details.setSubject(template.subject());
+        details.setMsgBody(template.text());
+        details.setHtml(template.html());
+        return details;
+    }
+    public EmailDetails build(EmailEnum type, Map<String, String> values) throws IOException {
+        EmailDetails details = build(type);
+        values.forEach((key, value) -> {
+            String tag = "{{" + key + "}}";
+            details.setSubject(details.getSubject().replace(tag, value));
+            details.setMsgBody(details.getMsgBody().replace(tag, value));
+            details.setHtml(details.getHtml().replace(tag, HtmlUtils.htmlEscape(value, "UTF-8")));
+        });
+        return details;
     }
 }
 
