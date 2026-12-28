@@ -13,5 +13,6 @@ public record RegisterUserDTO(
         String forename,
         String email,
         String password,
-        LocalDate bdate
+        LocalDate bdate,
+        String verifyCode
 ) {}
