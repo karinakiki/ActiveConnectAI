@@ -9,7 +9,7 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: '#778079',
       }}
     >
-      <Tabs.Screen name="discover" options={{ title: 'Descoperă' }} />
+      <Tabs.Screen name="discover" options={{ title: 'Descopera' }} />
       <Tabs.Screen name="groups" options={{ title: 'Grupuri' }} />
       <Tabs.Screen name="chat" options={{ title: 'Chat' }} />
       <Tabs.Screen name="profile" options={{ title: 'Profil' }} />
