@@ -11,6 +11,7 @@ import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -25,10 +26,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public boolean loginUser(LoginUserDTO user) {
-        BCrypt crypt = new BCrypt();
+    public boolean loginUser(LoginUserDTO dto) {
 
-        return false;
+        String email = dto.getEmail();
+        System.out.println("Trying to login the user");
+        return userRepository.findUserByEmail(email).map(user->cryptPasswordEncoder.matches(dto.getPassword(),user.getPassword())).orElse(false);
     }
 
     @Override
@@ -48,14 +50,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User addUser(RegisterUserDTO dto) {
-
         User user = new User();
         user.setName(dto.name());
         user.setForename(dto.forename());
         user.setEmail(dto.email());
-        user.setPassword(cryptPasswordEncoder.encode(dto.password()));
         user.setBdate(dto.bdate());
-        user.setPassword(cryptPasswordEncoder.encode(user.getPassword()));
+        user.setPassword(cryptPasswordEncoder.encode(dto.password()));
         userRepository.save(user);
         return user;
     }
