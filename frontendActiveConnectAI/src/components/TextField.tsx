@@ -1,16 +1,20 @@
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type TextInputProps,
+} from 'react-native';
 import { colors, radius, spacing, typography } from '@/theme';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 
-interface TextFieldProps {
+interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   label: string;
-  placeholder?: string;
   value: string;
   onChangeText: (text: string) => void;
-  onBlur?: () => void;
   error?: string;
-  secureTextEntry?: boolean;
 }
 
 const styles = StyleSheet.create({
@@ -56,12 +60,9 @@ const styles = StyleSheet.create({
 
 export const TextField = ({
   label,
-  placeholder,
-  value,
-  onChangeText,
-  onBlur,
   error,
   secureTextEntry,
+  ...inputProps
 }: TextFieldProps) => {
   const [isHidden, setIsHidden] = useState(true);
 
@@ -70,16 +71,13 @@ export const TextField = ({
       <Text style={styles.label}>{label}</Text>
       <View style={styles.inputContainer}>
         <TextInput
+          {...inputProps}
           style={[
             styles.input,
             secureTextEntry && styles.inputWithIcon,
             error && styles.inputError,
           ]}
-          placeholder={placeholder}
           placeholderTextColor={colors.textMuted}
-          value={value}
-          onChangeText={onChangeText}
-          onBlur={onBlur}
           secureTextEntry={secureTextEntry && isHidden}
           accessibilityLabel={label}
         />
@@ -88,7 +86,7 @@ export const TextField = ({
             style={styles.eye}
             onPress={() => setIsHidden((hidden) => !hidden)}
             accessibilityRole="button"
-            accessibilityLabel={isHidden ? 'Show password' : 'Hide password'}
+            accessibilityLabel={isHidden ? 'Arata parola' : 'Ascunde parola'}
           >
             <Ionicons
               name={isHidden ? 'eye-off' : 'eye'}
