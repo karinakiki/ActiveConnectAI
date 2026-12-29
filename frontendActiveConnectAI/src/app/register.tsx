@@ -7,7 +7,8 @@ import { DateField } from '@/components/DateField';
 import { TextField } from '@/components/TextField';
 import { registerSchema, type RegisterInput } from '@/features/auth/registerSchema';
 import { colors, spacing, typography } from '@/theme';
-
+import { useRegisterStore } from '@/features/auth/useregisterStore';
+import { useSendCode } from '@/features/auth/useSendCode';
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -48,9 +49,15 @@ export default function RegisterScreen() {
       confirmPassword: '',
     },
   });
+  const registerStore = useRegisterStore();
+  const { mutate: sendCode } = useSendCode();
 
   const onSubmit = (data: RegisterInput) => {
-    console.log(data.email);
+    sendCode(data.email, {
+      onSuccess: () => {
+        registerStore.setData(data);
+      },
+    });
   };
 
   return (

@@ -1,19 +1,21 @@
 import * as SecureStore from 'expo-secure-store';
+import type { AuthTokenKeys } from './authApi';
 
-const TOKEN_KEY = 'auth_token';
+const ACCESS_TOKEN_KEY = 'access_token';
+const REFRESH_TOKEN_KEY = 'refresh_token';
 
 export const tokenStorage = {
-    save: async (authToken: string, refreshToken: string) => {
-        await SecureStore.setItemAsync(TOKEN_KEY, authToken);
-        await SecureStore.setItemAsync('refresh_token', refreshToken);
-    },
-    get: async () => {
-        const accessToken = await SecureStore.getItemAsync(TOKEN_KEY);
-        const refreshToken = await SecureStore.getItemAsync('refresh_token');
-        return { accessToken, refreshToken };
-    },
-    remove: async () => {
-        await SecureStore.deleteItemAsync(TOKEN_KEY);
-        await SecureStore.deleteItemAsync('refresh_token');
-    }
-}
+  save: async (tokens: AuthTokenKeys) => {
+    await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
+    await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
+  },
+  get: async () => {
+    const accessToken = await SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
+    const refreshToken = await SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
+    return { accessToken, refreshToken };
+  },
+  remove: async () => {
+    await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY);
+    await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY);
+  }
+};
