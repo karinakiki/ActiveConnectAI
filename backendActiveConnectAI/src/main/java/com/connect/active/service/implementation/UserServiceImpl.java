@@ -3,22 +3,24 @@ package com.connect.active.service.implementation;
 import com.connect.active.dto.LoginUserDTO;
 import com.connect.active.dto.RegisterUserDTO;
 import com.connect.active.entities.User;
+import com.connect.active.repo.RefreshTokenRepository;
 import com.connect.active.repo.UserRepository;
 import com.connect.active.service.interface_.UserService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCrypt;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
-import java.util.Optional;
+import java.util.Map;
 
 @Service
 public class UserServiceImpl implements UserService {
 
     @Autowired
     UserRepository userRepository;
+    @Autowired
+    RefreshTokenRepository refreshTokenRepository;
     private final BCryptPasswordEncoder cryptPasswordEncoder;
 
     public UserServiceImpl(BCryptPasswordEncoder cryptPasswordEncoder) {
@@ -39,7 +41,20 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void logOutUser(String name) {
+    public ResponseEntity<?> logOutUser(Map<String, String> payload) {
+        String requestToken = payload.get("refreshToken");
+        return
+                requestToken==null ?
+                        ResponseEntity.badRequest().body("Refresh token is required")
+                        :
+                        refreshTokenRepository.findByToken(requestToken).map(
+                                token->
+                                {
+                                    refreshTokenRepository.delete(token);
+                                    return ResponseEntity.ok("Logged out Successfully");
+                                }
+                        ).orElse(ResponseEntity.badRequest().body("Invalid refresh Token"));
+
 
     }
     @Override
@@ -49,7 +64,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User addUser(RegisterUserDTO dto) {
+    public void addUser(RegisterUserDTO dto) {
         User user = new User();
         user.setName(dto.name());
         user.setForename(dto.forename());
@@ -57,6 +72,5 @@ public class UserServiceImpl implements UserService {
         user.setBdate(dto.bdate());
         user.setPassword(cryptPasswordEncoder.encode(dto.password()));
         userRepository.save(user);
-        return user;
     }
 }

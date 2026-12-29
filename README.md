@@ -62,6 +62,36 @@ In IntelliJ, set them under **Run > Edit Configurations > Environment variables*
 
 The API runs on `http://localhost:8080`. The `activeConnectAI` database and its tables are created on first start.
 
+## Frontend integration
+
+The Expo app is in `frontendActiveConnectAI/`. Start the backend first, then configure the frontend API base URL in `frontendActiveConnectAI/.env.local`:
+
+```dotenv
+EXPO_PUBLIC_API_URL=http://localhost:8080
+```
+
+Use the address that reaches the computer running the backend:
+
+| Frontend target | `EXPO_PUBLIC_API_URL` |
+|---|---|
+| Web in a browser on the same computer | `http://localhost:8080` |
+| Android emulator | `http://10.0.2.2:8080` |
+| iOS simulator on the same computer | `http://localhost:8080` |
+| Physical device | `http://<computer-LAN-IP>:8080` |
+
+For a physical device, connect it to the same network as the computer and allow inbound connections to port 8080 in the computer's firewall. `EXPO_PUBLIC_` variables are included in the app bundle, so do not put passwords, API keys, or other secrets in them. Restart Expo after changing `.env.local`.
+
+Install and start the app from the frontend directory:
+
+```bash
+npm install
+npm run start
+```
+
+Then use the Expo terminal or DevTools to open the app on the desired platform. The frontend currently integrates the `/login` endpoint; its Axios client uses `EXPO_PUBLIC_API_URL`, and a successful login token is stored with Expo SecureStore. Registration and the other backend endpoints are not yet integrated into the frontend.
+
+Browser-based Expo web requests are subject to CORS. The current backend CORS configuration may not allow the Expo web development origin; configure the backend to allow the exact origin shown by Expo (commonly `http://localhost:8081`). Native Android and iOS requests are not subject to browser CORS.
+
 ## Configuration
 
 Main settings in `src/main/resources/application.properties`:
@@ -77,15 +107,15 @@ Main settings in `src/main/resources/application.properties`:
 
 | Method | Path | Body | Status |
 |---|---|---|---|
-| POST | `/public/api/ollama/eventCreateRequest` | `{ "prompt": "..." }` | Working, returns the assistant's reply as text |
+| POST | `/public/api/ollama/eventCreateRequest` | `{ "prompt": "..." }` | Returns the assistant's reply as text |
 | POST | `/public/api/ollama/ask-ai` | `{ "prompt": "..." }` | Placeholder |
-| POST | `/public/sendMailCode` | `{ "to": "..." }` | Sends a verification code |
-| POST | `/public/sendMail` | `EmailDetails` | Placeholder |
-| POST | `/api/register` | `RegisterUserDTO` | Placeholder |
-| POST | `/api/login` | `LoginUserDTO` | Placeholder |
-| POST | `/api/log-out` | user name | Placeholder |
+| POST | `/public/sendMail` | `EmailDetails` | Calls the email service |
+| POST | `/send-verify-code` | `{ "email": "..." }` | Sends a verification code; returns 204 |
+| POST | `/register` | `RegisterUserDTO` | Creates the user and returns a JWT; returns 201 |
+| POST | `/login` | `{ "email": "...", "password": "..." }` | Returns a JWT on success; returns 400 for invalid credentials |
+| POST | `/log-out` | JSON string containing the user name | No logout action is implemented yet |
 
-Paths under `/public/**` need no login. Everything else does.
+`/login`, `/register`, `/send-verify-code`, and paths under `/public/**` are permitted without authentication. Other paths require authentication.
 
 Example:
 
@@ -144,7 +174,8 @@ src/main/resources
 - [ ] Save events in `createEvent`, with the real creator
 - [ ] Use a separate conversation ID per user and chat (currently fixed)
 - [ ] Return the email result to the model
-- [ ] Implement registration, login and logout, and store email and password hash in `User`
-- [ ] Require login for the AI and email endpoints
+- [ ] Implement logout and token invalidation
+- [ ] Require login for the AI and email endpoints that should be private
+- [ ] Verify and fix CORS configuration for requests from a separate frontend origin
 - [ ] Add the missing `event_invite` email template
 - [ ] Add tests

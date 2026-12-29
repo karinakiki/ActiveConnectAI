@@ -34,8 +34,10 @@ const styles = StyleSheet.create({
 
 function getLoginErrorMessage(error: Error) {
   if (isAxiosError(error) && error.response?.status === 400) {
+     console.log('login error', error.code, error.response?.status, error.response?.data);
     return 'Email sau parola gresita';
   }
+  
   return 'Nu ne putem conecta la server';
 }
 
