@@ -5,9 +5,9 @@ import { colors, spacing } from '@/theme';
 export default function RegisterScreen() {
   return (
     <View style={styles.screen}>
-      <Button title="Normal" onPress={() => console.log('apăsat')} />
-      <Button title="Dezactivat" onPress={() => console.log('apăsat')} disabled />
-      <Button title="Se încarcă" onPress={() => console.log('apăsat')} loading />
+      <Button title="Normal" onPress={() => console.log('apasat')} />
+      <Button title="Dezactivat" onPress={() => console.log('apasat')} disabled />
+      <Button title="Se incarca" onPress={() => console.log('apasat')} loading />
     </View>
   );
 }
