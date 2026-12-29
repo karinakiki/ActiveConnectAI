@@ -2,12 +2,14 @@ package com.connect.active.service.interface_;
 import com.connect.active.dto.LoginUserDTO;
 import com.connect.active.dto.RegisterUserDTO;
 import com.connect.active.entities.User;
-import com.connect.active.repo.UserRepository;
+import org.springframework.http.ResponseEntity;
+
+import java.util.Map;
 
 public interface UserService {
     boolean loginUser(LoginUserDTO user);
     boolean registerUser(RegisterUserDTO user);
-    void logOutUser(String name);
+    ResponseEntity<?> logOutUser(Map<String, String> payload);
     User getUserData(String name);
-    User addUser(RegisterUserDTO user);
+    void addUser(RegisterUserDTO user);
 }
