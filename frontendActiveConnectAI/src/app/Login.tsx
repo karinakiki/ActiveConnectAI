@@ -9,7 +9,6 @@ import { colors, spacing, typography } from '@/theme';
 import { useLogin } from '@/features/auth/useLogin';
 import { isAxiosError } from 'axios';
 
-
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -34,10 +33,7 @@ const styles = StyleSheet.create({
 });
 
 function getLoginErrorMessage(error: Error) {
-  if (isAxiosError(error) && error.response?.status === 400) {
-    console.log("error to login");
-    
-     console.log('login error', error.code, error.response?.status, error.response?.data);
+  if (isAxiosError(error) && error.response?.status === 401) {
     return 'Email sau parola gresita';
   }
   
