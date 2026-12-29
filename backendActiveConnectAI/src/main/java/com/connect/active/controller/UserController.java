@@ -57,14 +57,14 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
     @PostMapping("/register")
-    private ResponseEntity<String> registerUser(@RequestBody RegisterUserDTO dto){
+    private ResponseEntity<?> registerUser(@RequestBody RegisterUserDTO dto){
         System.out.println("Hello new user");
 
         if (!verificationService.verify(dto.email(), dto.code())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid or expired code");
         }
         userService.addUser(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(jwtService.generateToken(dto.email()));
+        return ResponseEntity.ok(tokenService.createTokens(dto.email()));
     }
     @PostMapping("/refresh")
 
