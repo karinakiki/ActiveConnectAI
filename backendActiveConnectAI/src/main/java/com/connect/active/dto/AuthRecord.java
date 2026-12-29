@@ -1,4 +1,4 @@
 package com.connect.active.dto;
 
-public record AuthRecord(String token, String refreshToken) {
+public record AuthRecord(String accessToken, String refreshToken) {
 }

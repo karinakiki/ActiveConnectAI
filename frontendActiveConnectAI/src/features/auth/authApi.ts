@@ -4,7 +4,9 @@ type AuthTokenKeys = {accessToken: string; refreshToken: string};
 export const authApi = {    
     login: async (data: LoginInput) => {
         const {data: tokens}=await client.post<AuthTokenKeys>('/login', data);
-        console.log('response', tokens.accessToken, tokens.refreshToken);
+        console.log("User is trying to login, so the answwer is defined or undefines");
+        
+        console.log('response', tokens);
         return tokens;
     }
 };

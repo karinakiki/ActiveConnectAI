@@ -6,6 +6,6 @@ import { tokenStorage } from './tokenStorage';
 export const useLogin = () => {
     return useMutation({
         mutationFn: (data: LoginInput) => authApi.login(data),
-        onSuccess: (token) => tokenStorage.save(token),
+        onSuccess: (tokens) => tokenStorage.save(tokens.accessToken, tokens.refreshToken),
     });
 };

@@ -68,7 +68,7 @@ public class UserController {
                         return ResponseEntity.badRequest().body("Refresh Token already expired, please login in again");
                     }
                     String newJwt = jwtService.generateToken(token.getUser().getEmail());
-                    return ResponseEntity.ok(Map.of("token", newJwt));
+                    return ResponseEntity.ok(Map.of("accessToken", newJwt));
                 }
         ).orElse(ResponseEntity.badRequest().body("invalid refreshToken"));
     }
