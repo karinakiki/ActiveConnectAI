@@ -28,8 +28,6 @@ public class UserController {
     @Autowired
     UserService userService;
     @Autowired
-    EmailService emailService;
-    @Autowired
     VerificationService verificationService;
     @Autowired
     JWTService jwtService;
