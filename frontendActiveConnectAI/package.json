@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "@hookform/resolvers": "^7.0.37",
+    "@react-native-community/datetimepicker": "9.2.1",
     "@tanstack/react-query": "^5.109.0",
     "axios": "^1.23.0",
     "expo": "~58.1.5",
