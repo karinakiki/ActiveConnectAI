@@ -36,7 +36,7 @@ export const Button=({ title, onPress, disabled = false, loading = false }: Butt
         style={({ pressed }) => [
           styles.button,
           pressed && styles.pressed,
-          disabled && styles.disabled,
+          isDisabled && styles.disabled,
         ]}
       >
         {loading ? (

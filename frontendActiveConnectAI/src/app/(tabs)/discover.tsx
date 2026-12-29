@@ -7,8 +7,8 @@ export default function DiscoverScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>Descopera</Text>
 
-      <Link href="/register" style={styles.link}>
-        Înregistrare
+      <Link href="/Login" style={styles.link}>
+        Autentificare
       </Link>
     </View>
   );
