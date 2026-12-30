@@ -60,14 +60,14 @@ export default function LoginScreen() {
 
   return (
     <View style={styles.screen}>
-      <Text style={styles.title}>Login</Text>
+      <Text style={styles.title}>Autentificare</Text>
       <Controller
         control={control}
         name="email"
         render={({ field, fieldState }) => (
           <TextField
             label="Email"
-            placeholder="Enter your email"
+            placeholder="Scrie emailul"
             value={field.value}
             onChangeText={(text) => field.onChange(text)}
             onBlur={field.onBlur}
@@ -82,8 +82,8 @@ export default function LoginScreen() {
         name="password"
         render={({ field, fieldState }) => (
           <TextField
-            label="Password"
-            placeholder="Enter your password"
+            label="Parola"
+            placeholder="Scrie parola"
             secureTextEntry
             value={field.value}
             onChangeText={(text) => field.onChange(text)}
@@ -96,12 +96,12 @@ export default function LoginScreen() {
       />
       {error ? <Text style={styles.error}>{getLoginErrorMessage(error)}</Text> : null}
       <Button
-        title="Login"
+        title="Conecteaza-te"
         onPress={handleSubmit(onSubmit)}
         loading={isPending}
       />
       <Link href="/register" style={styles.link}>
-        Don't have an account? Register here.
+        Nu ai cont? Creeaza unul
       </Link>
     </View>
   );
