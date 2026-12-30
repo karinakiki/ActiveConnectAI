@@ -9,6 +9,9 @@ import com.connect.active.service.interface_.UserService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +24,7 @@ public class UserServiceImpl implements UserService {
     UserRepository userRepository;
     @Autowired
     RefreshTokenRepository refreshTokenRepository;
+    @Autowired
     private final BCryptPasswordEncoder cryptPasswordEncoder;
 
     public UserServiceImpl(BCryptPasswordEncoder cryptPasswordEncoder) {
@@ -34,7 +38,6 @@ public class UserServiceImpl implements UserService {
         System.out.println("Trying to login the user");
         return userRepository.findUserByEmail(email).map(user->cryptPasswordEncoder.matches(dto.getPassword(),user.getPassword())).orElse(false);
     }
-
     @Override
     public boolean registerUser(RegisterUserDTO user) {
         return false;

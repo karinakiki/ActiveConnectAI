@@ -1,6 +1,7 @@
 package com.connect.active.controller;
 
 import com.connect.active.dto.LoginUserDTO;
+import com.connect.active.dto.ProfileDTO;
 import com.connect.active.dto.RegisterUserDTO;
 import com.connect.active.dto.VerifyUserDto;
 import com.connect.active.repo.RefreshTokenRepository;
@@ -13,6 +14,7 @@ import jakarta.mail.MessagingException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import java.io.IOException;
@@ -76,6 +78,18 @@ public class UserController {
                     return ResponseEntity.ok(Map.of("accessToken", newJwt));
                 }
         ).orElse(ResponseEntity.badRequest().body("invalid refreshToken"));
+    }
+    @GetMapping("/api/profile")
+    public ResponseEntity<?> getProfile(Authentication authentication)
+    {
+        System.out.println(authentication.isAuthenticated());
+       return userRepository.findUserByEmail(authentication.getName())
+               .<ResponseEntity<?>>map(u->ResponseEntity.ok(new ProfileDTO(
+                       u.getName(),
+                       u.getForename(),
+                       u.getEmail(),
+                       u.getBdate()
+                       ))).orElse(ResponseEntity.notFound().build());
     }
     @PostMapping("/log-out")
     private ResponseEntity<?> logoutUser(@RequestBody Map<String, String> payload)

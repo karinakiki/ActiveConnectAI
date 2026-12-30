@@ -19,9 +19,11 @@ public class MyUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
-        User user  = userRepository.findUserByName(username).orElseThrow(()->new EntityNotFoundException("NO user found"));
-        return new UserPrincipal(user);
+    public UserDetails loadUserByUsername(@NonNull String email) throws UsernameNotFoundException {
+        return userRepository.findUserByEmail(email)
+                .map(UserPrincipal::new)
+                .orElseThrow(()->new UsernameNotFoundException("User not found"));
 
     }
+
 }
