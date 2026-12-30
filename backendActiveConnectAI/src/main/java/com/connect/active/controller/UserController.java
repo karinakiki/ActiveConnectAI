@@ -46,7 +46,7 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
     @PostMapping("/register")
-    private ResponseEntity<?> registerUser(@RequestBody RegisterUserDTO dto){
+    private ResponseEntity<?> registerUser(@RequestBody RegisterUserDTO dto) throws Exception {
         System.out.println("Hello new user");
 
         if (!verificationService.verify(dto.email(), dto.code())) {

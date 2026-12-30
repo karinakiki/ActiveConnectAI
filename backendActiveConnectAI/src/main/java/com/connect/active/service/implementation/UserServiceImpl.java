@@ -64,7 +64,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void addUser(RegisterUserDTO dto) {
+    public void addUser(RegisterUserDTO dto) throws Exception {
+        if(userRepository.findUserByEmail(dto.email()).isPresent()) {
+            throw new Exception("User already exists");
+        }
         User user = new User();
         user.setName(dto.name());
         user.setForename(dto.forename());

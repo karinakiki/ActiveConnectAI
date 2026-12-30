@@ -11,5 +11,5 @@ public interface UserService {
     boolean registerUser(RegisterUserDTO user);
     ResponseEntity<?> logOutUser(Map<String, String> payload);
     User getUserData(String name);
-    void addUser(RegisterUserDTO user);
+    void addUser(RegisterUserDTO user) throws Exception;
 }
