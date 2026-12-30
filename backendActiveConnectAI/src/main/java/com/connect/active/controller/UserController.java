@@ -4,6 +4,7 @@ import com.connect.active.dto.LoginUserDTO;
 import com.connect.active.dto.RegisterUserDTO;
 import com.connect.active.dto.VerifyUserDto;
 import com.connect.active.repo.RefreshTokenRepository;
+import com.connect.active.repo.UserRepository;
 import com.connect.active.service.implementation.JWTService;
 import com.connect.active.service.implementation.RefreshTokenService;
 import com.connect.active.service.implementation.VerificationService;
@@ -30,6 +31,8 @@ public class UserController {
     RefreshTokenRepository refreshTokenRepository;
     @Autowired
     RefreshTokenService tokenService;
+    @Autowired
+    UserRepository userRepository;
     @PostMapping("/login")
     private ResponseEntity<?> loginUser(@RequestBody LoginUserDTO user)
     {
@@ -41,9 +44,11 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("password or email is incorrect");
     }
     @PostMapping("/send-verify-code")
-    private ResponseEntity<Boolean>sendVerificationCode(@RequestBody VerifyUserDto dto) throws NoSuchAlgorithmException, MessagingException, IOException {
+    private ResponseEntity<?>sendVerificationCode(@RequestBody VerifyUserDto dto) throws NoSuchAlgorithmException, MessagingException, IOException {
+        if(userRepository.findUserByEmail(dto.email()).isPresent())
+            return ResponseEntity.status(401).body("Email already present");
         verificationService.sendCode(dto.email());
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(200).build();
     }
     @PostMapping("/register")
     private ResponseEntity<?> registerUser(@RequestBody RegisterUserDTO dto) throws Exception {
@@ -65,7 +70,7 @@ public class UserController {
                     if(tokenService.isTokenExpired(token))
                     {
                         refreshTokenRepository.delete(token);
-                        return ResponseEntity.badRequest().body("Refresh Token already expired, please login in again");
+                        return ResponseEntity.status(401).body("Refresh Token already expired, please login in again");
                     }
                     String newJwt = jwtService.generateToken(token.getUser().getEmail());
                     return ResponseEntity.ok(Map.of("accessToken", newJwt));
