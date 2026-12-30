@@ -1,4 +1,5 @@
 import type { LoginInput } from './loginSchema';
+import type { RegisterInput } from './registerSchema';
 import { client } from '../../api/client';
 export type AuthTokenKeys = {accessToken: string; refreshToken: string};
 export const authApi = {    
@@ -8,6 +9,11 @@ export const authApi = {
     },
     sendCode: async (email: string) => {
         await client.post('/send-verify-code', {email});
+
     },
+    register: async ({confirmPassword, ...rest}: RegisterInput,code: string) => {
+       const response= await client.post<AuthTokenKeys>('/register', {...rest, code});
+            return response.data
+    }
    
 };

@@ -9,6 +9,7 @@ import { registerSchema, type RegisterInput } from '@/features/auth/registerSche
 import { colors, spacing, typography } from '@/theme';
 import { useRegisterStore } from '@/features/auth/useregisterStore';
 import { useSendCode } from '@/features/auth/useSendCode';
+import{router} from 'expo-router';
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -35,6 +36,10 @@ const styles = StyleSheet.create({
     color: colors.text,
     textAlign: 'center',
   },
+  error: {
+    ...typography.caption,
+    color: colors.error,
+  },
 });
 
 export default function RegisterScreen() {
@@ -50,12 +55,13 @@ export default function RegisterScreen() {
     },
   });
   const registerStore = useRegisterStore();
-  const { mutate: sendCode } = useSendCode();
+  const { mutate: sendCode ,isPending,error} = useSendCode();
 
   const onSubmit = (data: RegisterInput) => {
     sendCode(data.email, {
       onSuccess: () => {
         registerStore.setData(data);
+        router.push('/verify-code');
       },
     });
   };
@@ -166,8 +172,8 @@ export default function RegisterScreen() {
           />
         )}
       />
-
-      <Button title="Continua" onPress={handleSubmit(onSubmit)} />
+        {error ? <Text style={styles.error}>A aparut o eroare la trimiterea codului de verificare. Te rugam sa incerci din nou.</Text> : null}
+      <Button title="Continua" onPress={handleSubmit(onSubmit)} loading={isPending} />
 
       <Link href="/Login" style={styles.link}>
         Ai deja cont? Conecteaza-te
