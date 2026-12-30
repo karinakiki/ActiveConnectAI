@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'expo-router';
+import { isAxiosError } from 'axios';
+import { Link, router } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
@@ -9,7 +10,7 @@ import { registerSchema, type RegisterInput } from '@/features/auth/registerSche
 import { colors, spacing, typography } from '@/theme';
 import { useRegisterStore } from '@/features/auth/useregisterStore';
 import { useSendCode } from '@/features/auth/useSendCode';
-import{router} from 'expo-router';
+
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -41,6 +42,16 @@ const styles = StyleSheet.create({
     color: colors.error,
   },
 });
+
+function getSendCodeErrorMessage(error: Error) {
+  const status = isAxiosError(error) ? error.response?.status : undefined;
+
+  if (status === 401 || status === 409) {
+    return 'Exista deja un cont cu acest email';
+  }
+
+  return 'Nu am putut trimite codul. Incearca din nou.';
+}
 
 export default function RegisterScreen() {
   const { control, handleSubmit } = useForm<RegisterInput>({
@@ -81,7 +92,7 @@ export default function RegisterScreen() {
             name="name"
             render={({ field, fieldState }) => (
               <TextField
-                label="Nume"
+                label="Prenume"
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
@@ -97,7 +108,7 @@ export default function RegisterScreen() {
             name="forename"
             render={({ field, fieldState }) => (
               <TextField
-                label="Prenume"
+                label="Nume"
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
@@ -172,7 +183,7 @@ export default function RegisterScreen() {
           />
         )}
       />
-        {error ? <Text style={styles.error}>A aparut o eroare la trimiterea codului de verificare. Te rugam sa incerci din nou.</Text> : null}
+      {error ? <Text style={styles.error}>{getSendCodeErrorMessage(error)}</Text> : null}
       <Button title="Continua" onPress={handleSubmit(onSubmit)} loading={isPending} />
 
       <Link href="/Login" style={styles.link}>

@@ -14,6 +14,8 @@ export const authApi = {
     register: async ({confirmPassword, ...rest}: RegisterInput,code: string) => {
        const response= await client.post<AuthTokenKeys>('/register', {...rest, code});
             return response.data
+    },
+    logout: async (refreshToken: string) => {
+        await client.post('/log-out', { refreshToken }, { timeout: 5000 });
     }
-   
 };

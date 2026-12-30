@@ -1,11 +1,17 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Link } from 'expo-router';
 import { colors, spacing, typography } from '@/theme';
+import { useCurrentUser } from '@/features/users/useCurrentUser';
+
 
 export default function DiscoverScreen() {
+  const { data: currentUser } = useCurrentUser();
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Descopera</Text>
+      <Text style={styles.title}>
+        {currentUser ? `Salut, ${currentUser.name}!` : 'Salut!'}
+      </Text>
 
       <Link href="/Login" style={styles.link}>
         Autentificare
