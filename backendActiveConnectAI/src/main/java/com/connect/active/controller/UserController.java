@@ -82,14 +82,17 @@ public class UserController {
     @GetMapping("/api/profile")
     public ResponseEntity<?> getProfile(Authentication authentication)
     {
-        System.out.println(authentication.isAuthenticated());
-       return userRepository.findUserByEmail(authentication.getName())
-               .<ResponseEntity<?>>map(u->ResponseEntity.ok(new ProfileDTO(
-                       u.getName(),
-                       u.getForename(),
-                       u.getEmail(),
-                       u.getBdate()
-                       ))).orElse(ResponseEntity.notFound().build());
+        return userRepository.findUserByEmail(authentication.getName())
+                .<ResponseEntity<?>>map(
+                        user ->
+                            ResponseEntity.ok(new ProfileDTO(
+                                    user.getName(),
+                                    user.getForename(),
+                                    user.getEmail(),
+                                    user.getBdate()
+                            ))
+
+                ).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "session unauthorized")));
     }
     @PostMapping("/log-out")
     private ResponseEntity<?> logoutUser(@RequestBody Map<String, String> payload)

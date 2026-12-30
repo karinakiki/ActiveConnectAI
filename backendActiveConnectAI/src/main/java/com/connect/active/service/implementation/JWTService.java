@@ -48,6 +48,7 @@ public class JWTService {
     }
 
     public String extractEmail(String token) {
+        System.out.println(extractClaim(token , Claims::getExpiration));
         return extractClaim(token, Claims::getSubject);
     }
 
