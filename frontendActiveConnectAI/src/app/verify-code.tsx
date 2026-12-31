@@ -98,7 +98,6 @@ export default function VerifyCodeScreen() {
   } = useSendCode();
   const router = useRouter();
   const data = registerStore.data;
-  const clearData = registerStore.clear;
 
   useEffect(() => {
     if (secondsLeft === 0) return;
@@ -130,12 +129,7 @@ export default function VerifyCodeScreen() {
         return;
     }
 
-    register({ data, code: input.code }, {
-        onSuccess: () => {
-          clearData();
-          router.replace('/discover');
-        },
-    });
+    register({ data, code: input.code });
   };
 
   return (

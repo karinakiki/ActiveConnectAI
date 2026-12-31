@@ -1,8 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
 import { authApi } from './authApi';
 import { tokenStorage } from './tokenStorage';
-
+import { useSessionStore } from '@/stores/sessionStore';
 export const useLogout = () => {
   const queryClient = useQueryClient();
 
@@ -15,11 +14,9 @@ export const useLogout = () => {
     },
     onSettled: async () => {
       await tokenStorage.remove();
+      // _layout inchide singur ecranele protejate si te duce la Login
+      useSessionStore.getState().setLoggedIn(false);
       queryClient.clear();
-      //Pt butonul back 
-      if (router.canDismiss()) router.dismissAll();
-      
-      router.replace('/Login');
     },
   });
 };

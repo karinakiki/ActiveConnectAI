@@ -1,5 +1,8 @@
 import { Tabs } from 'expo-router';
 
+// Tabul deschis dupa login; altfel Expo il alege pe primul alfabetic
+export const unstable_settings = { anchor: 'discover' };
+
 export default function TabsLayout() {
   return (
     <Tabs

@@ -2,7 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { isAxiosError } from 'axios';
 import { Link, router } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { AuthScreen } from '@/components/AuthScreen';
 import { Button } from '@/components/Button';
 import { DateField } from '@/components/DateField';
 import { TextField } from '@/components/TextField';
@@ -12,19 +13,6 @@ import { useRegisterStore } from '@/features/auth/useregisterStore';
 import { useSendCode } from '@/features/auth/useSendCode';
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    flexGrow: 1,
-    gap: spacing.md,
-    padding: spacing.lg,
-  },
-  title: {
-    ...typography.title,
-    color: colors.text,
-  },
   row: {
     flexDirection: 'row',
     gap: spacing.md,
@@ -34,8 +22,14 @@ const styles = StyleSheet.create({
   },
   link: {
     ...typography.label,
-    color: colors.text,
+    fontWeight: 400,
+    color: colors.textMuted,
     textAlign: 'center',
+    paddingVertical: spacing.sm,
+  },
+  linkAction: {
+    fontWeight: 700,
+    color: colors.text,
   },
   error: {
     ...typography.caption,
@@ -78,13 +72,11 @@ export default function RegisterScreen() {
   };
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
+    <AuthScreen
+      eyebrow="CONT NOU"
+      title="Hai in echipa."
+      subtitle="Gaseste oameni cu care sa faci sport."
     >
-      <Text style={styles.title}>Creeaza cont</Text>
-
       <View style={styles.row}>
         <View style={styles.rowItem}>
           <Controller
@@ -187,8 +179,8 @@ export default function RegisterScreen() {
       <Button title="Continua" onPress={handleSubmit(onSubmit)} loading={isPending} />
 
       <Link href="/Login" style={styles.link}>
-        Ai deja cont? Conecteaza-te
+        Ai deja cont? <Text style={styles.linkAction}>Conecteaza-te</Text>
       </Link>
-    </ScrollView>
+    </AuthScreen>
   );
 }
