@@ -3,7 +3,7 @@ import{authApi} from './authApi';
 import type { LoginInput } from './loginSchema';
 import { tokenStorage } from './tokenStorage';
 import { currentUserOptions } from '@/features/users/useCurrentUser';
-
+import { useSessionStore } from '@/stores/sessionStore';
 export const useLogin = () => {
     const queryClient = useQueryClient();
     return useMutation({
@@ -12,6 +12,7 @@ export const useLogin = () => {
             await tokenStorage.save(tokens);
             queryClient.resetQueries();
             await queryClient.prefetchQuery(currentUserOptions);
+            useSessionStore.getState().setLoggedIn(true);
 
         } ,
     });
