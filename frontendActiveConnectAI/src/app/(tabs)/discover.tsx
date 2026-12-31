@@ -1,15 +1,20 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Link } from 'expo-router';
-import { colors, spacing, typography } from '@/theme';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { HeroCard } from '@/components/HeroCard';
+import { useCurrentUser } from '@/features/users/useCurrentUser';
+import { colors, spacing } from '@/theme';
 
 export default function DiscoverScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Descopera</Text>
+  const insets = useSafeAreaInsets();
+  const { data: currentUser } = useCurrentUser();
 
-      <Link href="/Login" style={styles.link}>
-        Autentificare
-      </Link>
+  return (
+    <View style={[styles.container, { paddingTop: insets.top + spacing.md }]}>
+      <HeroCard
+        eyebrow={currentUser ? `SALUT, ${currentUser.name.toUpperCase()}` : 'SALUT'}
+        title="Miscarea e mai faina impreuna."
+        subtitle="Gaseste oameni cu care sa faci sport."
+      />
     </View>
   );
 }
@@ -17,18 +22,7 @@ export default function DiscoverScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    gap: spacing.lg,
     paddingHorizontal: spacing.lg,
     backgroundColor: colors.background,
-  },
-  title: {
-    ...typography.title,
-    color: colors.text,
-  },
-  link: {
-    ...typography.label,
-    color: colors.text,
-    textAlign: 'center',
   },
 });

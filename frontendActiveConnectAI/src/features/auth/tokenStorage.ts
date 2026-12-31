@@ -9,6 +9,9 @@ export const tokenStorage = {
     await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
     await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
   },
+  saveAccessToken: async (accessToken: string) => {
+    await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, accessToken);
+  },
   get: async () => {
     const accessToken = await SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
     const refreshToken = await SecureStore.getItemAsync(REFRESH_TOKEN_KEY);

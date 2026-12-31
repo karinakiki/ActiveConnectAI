@@ -1,7 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'expo-router';
+import { isAxiosError } from 'axios';
+import { Link, router } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { AuthScreen } from '@/components/AuthScreen';
 import { Button } from '@/components/Button';
 import { DateField } from '@/components/DateField';
 import { TextField } from '@/components/TextField';
@@ -9,21 +11,8 @@ import { registerSchema, type RegisterInput } from '@/features/auth/registerSche
 import { colors, spacing, typography } from '@/theme';
 import { useRegisterStore } from '@/features/auth/useregisterStore';
 import { useSendCode } from '@/features/auth/useSendCode';
-import{router} from 'expo-router';
+
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    flexGrow: 1,
-    gap: spacing.md,
-    padding: spacing.lg,
-  },
-  title: {
-    ...typography.title,
-    color: colors.text,
-  },
   row: {
     flexDirection: 'row',
     gap: spacing.md,
@@ -33,14 +22,30 @@ const styles = StyleSheet.create({
   },
   link: {
     ...typography.label,
-    color: colors.text,
+    fontWeight: 400,
+    color: colors.textMuted,
     textAlign: 'center',
+    paddingVertical: spacing.sm,
+  },
+  linkAction: {
+    fontWeight: 700,
+    color: colors.text,
   },
   error: {
     ...typography.caption,
     color: colors.error,
   },
 });
+
+function getSendCodeErrorMessage(error: Error) {
+  const status = isAxiosError(error) ? error.response?.status : undefined;
+
+  if (status === 401 || status === 409) {
+    return 'Exista deja un cont cu acest email';
+  }
+
+  return 'Nu am putut trimite codul. Incearca din nou.';
+}
 
 export default function RegisterScreen() {
   const { control, handleSubmit } = useForm<RegisterInput>({
@@ -67,13 +72,11 @@ export default function RegisterScreen() {
   };
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
+    <AuthScreen
+      eyebrow="CONT NOU"
+      title="Hai in echipa."
+      subtitle="Gaseste oameni cu care sa faci sport."
     >
-      <Text style={styles.title}>Creeaza cont</Text>
-
       <View style={styles.row}>
         <View style={styles.rowItem}>
           <Controller
@@ -81,7 +84,7 @@ export default function RegisterScreen() {
             name="name"
             render={({ field, fieldState }) => (
               <TextField
-                label="Nume"
+                label="Prenume"
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
@@ -97,7 +100,7 @@ export default function RegisterScreen() {
             name="forename"
             render={({ field, fieldState }) => (
               <TextField
-                label="Prenume"
+                label="Nume"
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
@@ -172,12 +175,12 @@ export default function RegisterScreen() {
           />
         )}
       />
-        {error ? <Text style={styles.error}>A aparut o eroare la trimiterea codului de verificare. Te rugam sa incerci din nou.</Text> : null}
+      {error ? <Text style={styles.error}>{getSendCodeErrorMessage(error)}</Text> : null}
       <Button title="Continua" onPress={handleSubmit(onSubmit)} loading={isPending} />
 
       <Link href="/Login" style={styles.link}>
-        Ai deja cont? Conecteaza-te
+        Ai deja cont? <Text style={styles.linkAction}>Conecteaza-te</Text>
       </Link>
-    </ScrollView>
+    </AuthScreen>
   );
 }

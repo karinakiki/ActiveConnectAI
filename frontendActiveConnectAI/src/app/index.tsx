@@ -1,5 +1,8 @@
 import { Redirect } from 'expo-router';
+import { useSessionStore } from '@/stores/sessionStore';
 
 export default function Index() {
-  return <Redirect href="/discover" />;
+  const isLoggedIn = useSessionStore((state) => state.isLoggedIn);
+
+  return <Redirect href={isLoggedIn ? '/discover' : '/Login'} />;
 }

@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link, useRouter } from 'expo-router';
+import { Link } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+import { AuthScreen } from '@/components/AuthScreen';
 import { Button } from '@/components/Button';
 import { TextField } from '@/components/TextField';
 import { loginSchema, type LoginInput } from '@/features/auth/loginSchema';
@@ -10,21 +11,16 @@ import { useLogin } from '@/features/auth/useLogin';
 import { isAxiosError } from 'axios';
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    justifyContent: 'center',
-    gap: spacing.lg,
-    paddingHorizontal: spacing.lg,
-    backgroundColor: colors.background,
-  },
-  title: {
-    ...typography.title,
-    color: colors.text,
-  },
   link: {
     ...typography.label,
-    color: colors.text,
+    fontWeight: 400,
+    color: colors.textMuted,
     textAlign: 'center',
+    paddingVertical: spacing.sm,
+  },
+  linkAction: {
+    fontWeight: 700,
+    color: colors.text,
   },
   error: {
     ...typography.caption,
@@ -49,18 +45,18 @@ export default function LoginScreen() {
     },
   });
 
-  const router = useRouter();
   const { mutate: login, isPending, error } = useLogin();
 
   const onSubmit = (data: LoginInput) => {
-    login(data, {
-      onSuccess: () => router.replace('/discover'),
-    });
+    login(data);
   };
 
   return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>Autentificare</Text>
+    <AuthScreen
+      eyebrow="BINE AI REVENIT"
+      title="Miscarea e mai faina impreuna."
+      subtitle="Vezi ce activitati sunt aproape de tine."
+    >
       <Controller
         control={control}
         name="email"
@@ -101,8 +97,8 @@ export default function LoginScreen() {
         loading={isPending}
       />
       <Link href="/register" style={styles.link}>
-        Nu ai cont? Creeaza unul
+        Nu ai cont? <Text style={styles.linkAction}>Creeaza unul</Text>
       </Link>
-    </View>
+    </AuthScreen>
   );
 }
