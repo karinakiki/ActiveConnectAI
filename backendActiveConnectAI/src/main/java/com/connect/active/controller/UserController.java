@@ -11,6 +11,7 @@ import com.connect.active.service.implementation.RefreshTokenService;
 import com.connect.active.service.implementation.VerificationService;
 import com.connect.active.service.interface_.UserService;
 import jakarta.mail.MessagingException;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,7 +37,7 @@ public class UserController {
     @Autowired
     UserRepository userRepository;
     @PostMapping("/login")
-    private ResponseEntity<?> loginUser(@RequestBody LoginUserDTO user)
+    public ResponseEntity<?> loginUser(@RequestBody LoginUserDTO user)
     {
         if(userService.loginUser(user)) {
             String token = jwtService.generateToken(user.getEmail());
@@ -46,14 +47,14 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("password or email is incorrect");
     }
     @PostMapping("/send-verify-code")
-    private ResponseEntity<?>sendVerificationCode(@RequestBody VerifyUserDto dto) throws NoSuchAlgorithmException, MessagingException, IOException {
+    public ResponseEntity<?>sendVerificationCode(@RequestBody VerifyUserDto dto) throws NoSuchAlgorithmException, MessagingException, IOException {
         if(userRepository.findUserByEmail(dto.email()).isPresent())
             return ResponseEntity.status(401).body("Email already present");
         verificationService.sendCode(dto.email());
         return ResponseEntity.status(200).build();
     }
     @PostMapping("/register")
-    private ResponseEntity<?> registerUser(@RequestBody RegisterUserDTO dto) throws Exception {
+    public ResponseEntity<?> registerUser(@RequestBody RegisterUserDTO dto) throws Exception {
         System.out.println("Hello new user");
 
         if (!verificationService.verify(dto.email(), dto.code())) {
@@ -95,9 +96,16 @@ public class UserController {
                 ).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "session unauthorized")));
     }
     @PostMapping("/log-out")
-    private ResponseEntity<?> logoutUser(@RequestBody Map<String, String> payload)
+    public ResponseEntity<?> logoutUser(@RequestBody Map<String, String> payload)
     {
         return userService.logOutUser(payload);
+    }
+    @PostMapping("/api/logout-all")
+    public ResponseEntity<?> logoutAll(Authentication authentication)
+    {
+        tokenService.deleteAllForUser(authentication.getName());
+        System.out.println("Logged out successfully");
+        return ResponseEntity.noContent().build();
     }
 
 }

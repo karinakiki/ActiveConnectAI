@@ -7,6 +7,7 @@ import com.connect.active.repo.RefreshTokenRepository;
 import com.connect.active.repo.UserRepository;
 import com.connect.active.service.interface_.RefreshTokenInterface;
 import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -43,5 +44,11 @@ public class RefreshTokenService implements RefreshTokenInterface {
     @Override
     public boolean isTokenExpired(RefreshToken token) {
         return token.getExpiryDate().isBefore(Instant.now());
+    }
+
+    @Transactional
+    @Override
+    public void deleteAllForUser(String email) {
+        refreshTokenRepository.deleteByUserEmail(email);
     }
 }
