@@ -27,3 +27,4 @@ public class Group {
             inverseJoinColumns = @JoinColumn(name = "user_id"))
     Set<User> userMembers = new HashSet<>();
     private String description;
+}
