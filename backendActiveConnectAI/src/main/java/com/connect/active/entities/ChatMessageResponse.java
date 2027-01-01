@@ -12,6 +12,7 @@ public record ChatMessageResponse (
     String content,
     String sender,
     ChatTarget sendTo,
+    String targetId,
     MessageType type,
     Instant sentAt
 )
