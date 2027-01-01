@@ -1,11 +1,10 @@
 package com.connect.active.service.interface_;
 
 import com.connect.active.config.EmailDetails;
-import com.connect.active.utils.EmailEnum;
+import com.connect.active.enums.EmailEnum;
 import jakarta.mail.MessagingException;
 
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
 
 public interface EmailService {

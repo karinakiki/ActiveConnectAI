@@ -1,4 +1,4 @@
-package com.connect.active.utils;
+package com.connect.active.enums;
 
 import lombok.Getter;
 

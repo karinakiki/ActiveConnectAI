@@ -2,7 +2,6 @@ package com.connect.active.utils;
 
 import com.connect.active.entities.Event;
 import com.connect.active.entities.User;
-import com.connect.active.repo.UserRepository;
 import com.connect.active.service.implementation.EmailServiceImpl;
 import com.connect.active.service.interface_.EventService;
 import com.connect.active.service.interface_.UserService;
@@ -13,14 +12,11 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 
-import static com.connect.active.utils.EmailEnum.AI_SENT;
-import static com.connect.active.utils.EmailEnum.VERIFY_CODE;
+import static com.connect.active.enums.EmailEnum.AI_SENT;
 
 @Component
 public class SpringAiTools {

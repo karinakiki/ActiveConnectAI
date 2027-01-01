@@ -2,7 +2,7 @@ package com.connect.active.service.implementation;
 
 import com.connect.active.config.EmailDetails;
 import com.connect.active.service.interface_.EmailService;
-import com.connect.active.utils.EmailEnum;
+import com.connect.active.enums.EmailEnum;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +14,6 @@ import org.springframework.web.util.HtmlUtils;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.Map;

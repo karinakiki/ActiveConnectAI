@@ -2,10 +2,7 @@ package com.connect.active.service.implementation;
 
 import com.connect.active.config.EmailDetails;
 import com.connect.active.entities.EmailTemplate;
-import com.connect.active.service.interface_.EmailService;
-import com.connect.active.utils.EmailEnum;
-import com.connect.active.utils.SecureRandomNumberGenerator;
-import com.mysql.cj.x.protobuf.MysqlxDatatypes;
+import com.connect.active.enums.EmailEnum;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
@@ -13,9 +10,6 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.security.NoSuchAlgorithmException;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.Map;
 
 @Service

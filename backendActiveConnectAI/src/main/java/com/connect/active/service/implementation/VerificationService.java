@@ -3,7 +3,7 @@ package com.connect.active.service.implementation;
 import com.connect.active.entities.VerificationCode;
 import com.connect.active.repo.VerificationCodeRepository;
 import com.connect.active.service.interface_.EmailService;
-import com.connect.active.utils.EmailEnum;
+import com.connect.active.enums.EmailEnum;
 import com.connect.active.utils.SecureRandomNumberGenerator;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +11,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
