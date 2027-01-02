@@ -1,6 +1,6 @@
 import { Client } from '@stomp/stompjs';
 import { tokenStorage } from '@/features/auth/tokenStorage';
-
+import{userApi}from'@/features/users/userApi';
 export type ChatMessage = {
   content: string;
   sender: string;
@@ -22,6 +22,11 @@ export const createChatClient = (
     forceBinaryWSFrames: true,
     appendMissingNULLonIncoming: true,
     beforeConnect: async () => {
+     try{ await  userApi.getProfile();
+
+     }catch{
+     }
+
       const { accessToken } = await tokenStorage.get();
       if (accessToken) {
         client.connectHeaders = { Authorization: `Bearer ${accessToken}` };
