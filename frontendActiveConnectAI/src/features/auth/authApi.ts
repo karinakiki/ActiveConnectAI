@@ -17,5 +17,8 @@ export const authApi = {
     },
     logout: async (refreshToken: string) => {
         await client.post('/log-out', { refreshToken }, { timeout: 5000 });
-    }
+    },
+    logoutAll: async () => {
+        await client.post('/api/logout-all', undefined, { timeout: 5000 });
+    },
 };
