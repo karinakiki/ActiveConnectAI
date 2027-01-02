@@ -38,6 +38,7 @@ public class ChatController {
                 request.content(),
                 sender,
                 request.target(),
+                request.targetId(),
                 MessageType.CHAT,
                 Instant.now()
         );
